@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+
+void displayBooks()
+{
+    int i;
+
+    if (count == 0)
+    {
+        printf("\nNo books available.\n");
+        return;
+    }
+
+    for (i = 0; i < count; i++)
+    {
+        printf("\nBook ID: %d", b[i].id);
+        printf("\nBook Name: %s", b[i].name);
+        printf("\nAuthor: %s", b[i].author);
+
+        if (b[i].issued == 1)
+            printf("\nStatus: Issued\n");
+        else
+            printf("\nStatus: Available\n");
+    }
+}
+
+void searchBook()
+{
+    int id, i, found = 0;
+
+    printf("\nEnter Book ID to search: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++)
+    {
+        if (b[i].id == id)
+        {
+            printf("\nBook Found!");
+            printf("\nBook Name: %s", b[i].name);
+            printf("\nAuthor: %s\n", b[i].author);
+
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\nBook not found.\n");
+}
