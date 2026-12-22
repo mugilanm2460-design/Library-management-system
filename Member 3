@@ -1,0 +1,55 @@
+void issueBook()
+{
+    int id, i;
+
+    printf("\nEnter Book ID to issue: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++)
+    {
+        if (b[i].id == id)
+        {
+            if (b[i].issued == 0)
+            {
+                b[i].issued = 1;
+                printf("\nBook issued successfully!\n");
+            }
+            else
+            {
+                printf("\nBook is already issued.\n");
+            }
+
+            return;
+        }
+    }
+
+    printf("\nBook not found.\n");
+}
+
+void returnBook()
+{
+    int id, i;
+
+    printf("\nEnter Book ID to return: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++)
+    {
+        if (b[i].id == id)
+        {
+            if (b[i].issued == 1)
+            {
+                b[i].issued = 0;
+                printf("\nBook returned successfully!\n");
+            }
+            else
+            {
+                printf("\nBook was not issued.\n");
+            }
+
+            return;
+        }
+    }
+
+    printf("\nBook not found.\n");
+}
